@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lms_app/_chukchuk/model/mentor_model.dart';
+import 'package:lms_app/_chukchuk/supabase/api/auth/auth_controller.dart';
+import 'package:lms_app/_chukchuk/supabase/api/mentor/mentor_controller.dart';
+import 'package:lms_app/_chukchuk/supabase/model/mentor.dart';
+import 'package:lms_app/utils/next_screen.dart';
+import 'package:lms_app/_chukchuk/page/match/profile/MentorProfilePublicScreen.dart';
+
+/// **📌 방금 취뽀한 멘토 개별 카드**
+class RecentMentorCard extends ConsumerWidget {
+  final Mentor mentor;
+  const RecentMentorCard({super.key, required this.mentor});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(currentUserProvider);
+    final bookmarkStatus = ref.watch(
+      mentorBookmarkStatusProvider((
+        menteeIdx: user?.idx ?? 0, // TODO: 실제 로그인 유저 ID 사용
+        mentorIdx: mentor.idx,
+      )),
+    );
+    bool isBookmarked = bookmarkStatus.when(
+      data: (value) => value,
+      loading: () => false,
+      error: (_, __) => false,
+    );
+
+    return GestureDetector(
+      onTap: () {
+        // ✅ 멘토 클릭 시 상세 페이지 이동
+        NextScreen.iOS(
+            context, MentorProfilePublicScreen(mentorIdx: mentor.idx));
+      },
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(bottom: BorderSide(color: Colors.grey[300]!)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// 프로필 이미지
+                CircleAvatar(
+                  radius: 24,
+                  backgroundImage: AssetImage(
+                      'assets/images/img_profile_avatar.png'), // ✅ 기본 이미지
+                ),
+                const SizedBox(width: 12),
+
+                /// 🔹 텍스트 정보
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            mentor.name,
+                            style: const TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.verified,
+                              color: Colors.blue, size: 14), // ✅ 인증 뱃지
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text("신입 (0-1년차)",
+                          style:
+                              TextStyle(fontSize: 12, color: Colors.grey[600])),
+                      Text(
+                        "${mentor.careers?.firstOrNull?.name} · ",
+                        // "${mentor.company} · ${mentor.jobTitle}",
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      ),
+                      const SizedBox(height: 6),
+
+                      /// 🔹 태그 (취업전략, 시스클립트)
+                      Row(
+                        children: [
+                          _buildTag(
+                              "취업전략", const Color(0xffD7F4DF)), // ✅ 초록색 태그
+                          const SizedBox(width: 4),
+                          _buildTag("시스클립트", Colors.grey[300]!),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            /// 🔹 북마크 아이콘 (우측 상단)
+            /// ✅ 북마크 아이콘 (Stack 우측 상단)
+            Positioned(
+              top: 8,
+              right: 8,
+              child: Icon(
+                isBookmarked ? Icons.bookmark : Icons.bookmark_border,
+                size: 20,
+                color: isBookmarked ? Colors.blue : const Color(0xffDBDBDB),
+              ),
+            ),
+            // Positioned(
+            //   top: 4,
+            //   right: 4,
+            //   child: Icon(
+            //     mentor.isBookmarked == true
+            //         ? Icons.bookmark
+            //         : Icons.bookmark_border,
+            //     size: 20,
+            //     color: mentor.isBookmarked == true
+            //         ? Colors.blue
+            //         : const Color(0xffDBDBDB),
+            //   ),
+            // ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// **📌 태그 UI (취업전략, 시스클립트)**
+  Widget _buildTag(String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 12, color: Colors.black),
+      ),
+    );
+  }
+}

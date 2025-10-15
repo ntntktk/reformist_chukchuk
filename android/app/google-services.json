@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "23297320613",
+    "project_id": "celping-b4b43",
+    "storage_bucket": "celping-b4b43.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:23297320613:android:5e8b8e40ca4f9743dd4f4c",
+        "android_client_info": {
+          "package_name": "com.mrblab.prime_lms"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "23297320613-5n0j9ougd0kh573h8btlulchrbocpn2o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJYRp1-U7Kyvhbzdsto7iAQLFzTqQIREI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "23297320613-5n0j9ougd0kh573h8btlulchrbocpn2o.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "23297320613-i1u3uil7sq9burkc5kt71lo7n6lvceqj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.reformist.celping"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:23297320613:android:92ca65007570c9f6dd4f4c",
+        "android_client_info": {
+          "package_name": "com.reformist.celping"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "23297320613-6ba37s3h07c5u1bvp689gf387a5spca3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.reformist.celping",
+            "certificate_hash": "eafb4cf4c0f97f82d90e2d2ed1bbbbe3097066a9"
+          }
+        },
+        {
+          "client_id": "23297320613-5n0j9ougd0kh573h8btlulchrbocpn2o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJYRp1-U7Kyvhbzdsto7iAQLFzTqQIREI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "23297320613-5n0j9ougd0kh573h8btlulchrbocpn2o.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "23297320613-i1u3uil7sq9burkc5kt71lo7n6lvceqj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.reformist.celping"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

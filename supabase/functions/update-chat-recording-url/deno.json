@@ -1,0 +1,12 @@
+{
+  "imports": {},
+  "compilerOptions": {
+    "strict": true,
+    "types": ["deno.ns"],
+    "lib": [
+      "esnext",
+      "deno.ns",
+      "dom"
+    ]
+  }
+}
